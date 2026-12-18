@@ -27,7 +27,7 @@ SaldoSB['Data'] = pd.to_datetime(SaldoSB['Data'])
 # ==============================
 
 data_inicio = '2026-01-01'
-data_fim = '2026-10-30'
+data_fim = '2026-11-30'
 
 
 # ==============================
@@ -98,7 +98,7 @@ df_grafico = df_grafico.groupby('AnoMes', as_index=False).last()
 
 # CRIA A COLUNA DE TEXTO FIXO
 # Garante a ordem correta definindo a lista na ordem cronológica
-nomes_meses = ['Janeiro','Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho','Agosto','Setembro','Outubro']
+nomes_meses = ['Janeiro','Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho','Agosto','Setembro','Outubro','Novembro']
 df_grafico['Mes_Texto'] = nomes_meses[:len(df_grafico)]
 
 fig = go.Figure()
@@ -194,7 +194,8 @@ dados_investimentos = {
     'jul/26': -72310.94,
     'ago/26': -127295.27,
     'set/26': -1945058.45,
-    'out/26': -664990.11
+    'out/26': -664990.11,
+    'nov/26': -205953.30
 }
 
 dados_endividamento = {
@@ -207,8 +208,8 @@ dados_endividamento = {
     'jul/26': -586225.33,
     'ago/26': -592080.78,
     'set/26': -574737.75,
-    'out/26': -622059.19 
-
+    'out/26': -622059.19, 
+    'nov/26': -618135.14
 }
 
 df_caixa['Total_Investido'] = df_caixa['Mes_Ref'].map(dados_investimentos)
@@ -248,17 +249,3 @@ for _, row in df_caixa.iterrows():
   )
 print(md_table)
 ```
-## Investimentos por Empresa
-
-| Mês | Movimentação - Moraes | Valor | Movimentação - SB | Valor | TOTAL |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| jan/26 | Pagamento mensal de Consórcio (55.114,01) ; Pagamento referente a compra de Veículos (56.500) | -R$ 111.614,01 | Consórcio (5.085,78); Imobilizado (27.000,00) | -R$ 32.085,78 | -R$ 143.699,79 |
-| fev/26 | Pagamento mensal de Consórcio (55.373,84) ; Investimento em Projeto Holding (31.580); Compra de Veículos(27.000) | -R$ 59.953,84 | Consórcio (4.969,45); Imobilizado (687.000,00) | -R$ 691.969,45 | -R$ 751.923,29 |
-| mar/26 | Pagamento Mensal de Consórcio(55.374,03); Investimento em Projeto Holding(106.691,58); Compra de Veículos(27.125,74) | R$ 189.191,35 | Consórcio (4.971,33); Imobilizado (27.000,00) | -R$ 31.971,33 | R$ 157.220,02 |
-| abr/26 | Pagamento Mensal de Consórcio(55.744,45); Investimento em Projeto Holding(32.193,18); Compra de Veículos(27.000,74); Compra de Imobilizado(2711,61) | -R$ 117.649,25 | Consórcio (4.981,36); Imobilizado (917.000,00) | -R$ 921.981,36 | -R$ 1.039.630,61 |
-| mai/26 | Pagamento Mensal de Consórcio(55.851,29); Investimento em Projeto Holding(3800,00); Compra de Veículos(250.000,00); Compra de Imobilizado(2711,61) | -R$ 312.362,90 | Consórcio (4.981,60); Imobilizado (300.000,00) | -R$ 304.981,60 | -R$ 617.344,50 |
-| jun/26 | Pagamento Mensal de Consórcio(28.609,90); Investimento em Projeto Holding(3338,00); Compra de Veículos(14.960,00); Compra de Imobilizado(89.829,62) | -R$ 126.952,56 | Consórcio (8.669,02) | -R$ 8.669,02 | -R$ 135.621,58 |
-| jul/26 | Pagamento Mensal de Consórcio(38.162,00); Compra de Imobilizado(29.102,27) | -R$ 67.264,27 | Consórcio (5.046,67) | -R$ 5.046,67 | -R$ 72.310,94 |
-| ago/26 | Pagamento Mensal de Consórcio(38.956,26); Compra de Imobilizado(79.328.67) | -R$ 118.284,93 | Consórcio (9.010,34) | -R$ 9.010,34 | -R$ 127.295,27 |
-| set/26 | Pagamento Mensal de Consórcio(38.381,07); Compra de Imobilizado(32.754.19); Veículos(1.865.000,00) | -R$ 1.936.135,26 | Consórcio (8.923,19) | -R$ 8.923,19 | -R$ 1.945.058,45 |
-| out/26 | Pagamento Mensal de Consórcio(38.410,50); Compra de Imobilizado(30.292,86); Veículos(52.500,00) | -R$ 121.203,36 | Consórcio (8.786,75); Imobilizado(535.000,00) | -R$ 543.786,75 | -R$ 664.990,11 |
